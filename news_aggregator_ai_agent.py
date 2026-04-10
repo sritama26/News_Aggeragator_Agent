@@ -170,8 +170,8 @@ This cell stores the main fixed values the app will use later. These are called 
 
 # Commented out IPython magic to ensure Python compatibility.
 # %%writefile -a app.py
-# os.environ["NEWSAPI_KEY"] = "973f9b032bc248f8b9ef9d1c8d7f57a3"
-# os.environ["NGROK_AUTHTOKEN"] = "36iZPGdQFjI2mEYpbM24I8mG0tj_5VtKCLYdsMmXsrX847CKE"
+# os.environ["NEWSAPI_KEY"] = ""
+# os.environ["NGROK_AUTHTOKEN"] = ""
 # 
 # DEFAULT_QUERIES = ["economy", "technology", "sports"]
 # 
@@ -613,8 +613,8 @@ This cell initializes the application's session state and default values. It sto
 # Commented out IPython magic to ensure Python compatibility.
 # %%writefile -a app.py
 # 
-# api_key = "973f9b032bc248f8b9ef9d1c8d7f57a3"
-# NGROK_AUTHTOKEN = "36iZPGdQFjI2mEYpbM24I8mG0tj_5VtKCLYdsMmXsrX847CKE"
+# api_key = ""
+# NGROK_AUTHTOKEN = ""
 # group_label = "Category"
 # 
 # if "chat_history" not in st.session_state:
@@ -816,7 +816,7 @@ from pyngrok import ngrok
 import time
 
 files.download("app.py")
-NGROK_AUTHTOKEN = "36iZPGdQFjI2mEYpbM24I8mG0tj_5VtKCLYdsMmXsrX847CKE"
+NGROK_AUTHTOKEN = os.getenv("NGROK_AUTHTOKEN")
 ngrok.set_auth_token(NGROK_AUTHTOKEN)
 
 ngrok.kill()
